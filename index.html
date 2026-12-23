@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1f3">
+  <title>Pour Leïla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fond doux avec halos lumineux et confettis/cœurs -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+  <div class="ambient-hearts" id="ambientHearts" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- Carte principale : Question -->
+    <section class="card" id="questionCard" aria-labelledby="questionTitle">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Une question pour Leïla</span>
+      </div>
+
+      <!-- Mini-aperçu élégant de ses 4 vidéos (compact pour mobile) -->
+      <div class="mini-reels" aria-label="Aperçu de Leïla">
+        <button type="button" class="mini-reel-ring" data-video-index="0" aria-label="Voir la vidéo 1">
+          <video class="mini-reel-video" src="/videos/1.mp4" muted loop playsinline webkit-playsinline preload="metadata" autoplay></video>
+        </button>
+        <button type="button" class="mini-reel-ring" data-video-index="1" aria-label="Voir la vidéo 2">
+          <video class="mini-reel-video" src="/videos/2.mp4" muted loop playsinline webkit-playsinline preload="metadata" autoplay></video>
+        </button>
+        <button type="button" class="mini-reel-ring" data-video-index="2" aria-label="Voir la vidéo 3">
+          <video class="mini-reel-video" src="/videos/3.mp4" muted loop playsinline webkit-playsinline preload="metadata" autoplay></video>
+        </button>
+        <button type="button" class="mini-reel-ring" data-video-index="3" aria-label="Voir la vidéo 4">
+          <video class="mini-reel-video" src="/videos/4.mp4" muted loop playsinline webkit-playsinline preload="metadata" autoplay></video>
+        </button>
+      </div>
+
+      <!-- Illustration SVG animée (sans dépendance externe) -->
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <svg class="heart-emblem" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heartGrad" x1="25" y1="15" x2="155" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff6b8b"/>
+              <stop offset="55%" stop-color="#e83f6f"/>
+              <stop offset="100%" stop-color="#c92a59"/>
+            </linearGradient>
+            <radialGradient id="heartGlow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#ff8da1" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff8da1" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="shineGrad" x1="55" y1="35" x2="90" y2="75" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="90" cy="80" rx="74" ry="60" fill="url(#heartGlow)"/>
+          <!-- Petits cœurs satellites -->
+          <path class="mini-heart mh-1" d="M32 45 C32 40 25 38 23 43 C21 38 14 40 14 45 C14 51 23 57 23 57 C23 57 32 51 32 45Z" fill="#ff8fa3"/>
+          <path class="mini-heart mh-2" d="M164 40 C164 36 158 34 156 38 C154 34 148 36 148 40 C148 45 156 50 156 50 C156 50 164 45 164 40Z" fill="#f7a072"/>
+          <circle class="sparkle sp-1" cx="144" cy="108" r="3" fill="#ffccd5"/>
+          <circle class="sparkle sp-2" cx="38" cy="104" r="2.5" fill="#f4b6c2"/>
+          <!-- Cœur principal -->
+          <g class="main-heart">
+            <path d="M90 130 C90 130 34 94 34 54 C34 34 49 20 67 20 C78 20 86 27 90 36 C94 27 102 20 113 20 C131 20 146 34 146 54 C146 94 90 130 90 130Z" fill="url(#heartGrad)"/>
+            <path d="M52 44 C52 36 59 30 68 30 C74 30 78 33 81 37" stroke="url(#shineGrad)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Expression mignonne et discrète -->
+            <circle class="eye" cx="73" cy="68" r="3.4" fill="#fff6f8"/>
+            <circle class="eye" cx="107" cy="68" r="3.4" fill="#fff6f8"/>
+            <ellipse class="cheek" cx="63" cy="76" rx="6" ry="3.4" fill="#ff9eb1" opacity="0.65"/>
+            <ellipse class="cheek" cx="117" cy="76" rx="6" ry="3.4" fill="#ff9eb1" opacity="0.65"/>
+            <path class="smile" id="heartMouth" d="M81 79 Q90 88 99 79" stroke="#fff6f8" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="title" id="questionTitle">
+        <span class="name">Leïla,</span><br>
+        veux-tu être ma petite amie ?
+      </h1>
+
+      <p class="subtitle">
+        Chaque moment avec toi est plus doux… Alors j’ai décidé de te poser la question comme il se doit.
+      </p>
+
+      <div class="tease-slot" aria-live="polite">
+        <p class="tease-message" id="teaseMessage">Fais ton choix avec le cœur</p>
+      </div>
+
+      <div class="actions" id="actionsArea">
+        <button type="button" class="btn btn-yes" id="yesBtn">
+          <span class="btn-icon" aria-hidden="true">♥</span>
+          <span>Oui, j’en meurs d’envie</span>
+        </button>
+
+        <button type="button" class="btn btn-no" id="noBtn">
+          <span>Non</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Carte de célébration : Réponse "Oui" -->
+    <section class="card card-yes hidden" id="yesCard" aria-labelledby="yesTitle" aria-live="polite">
+      <div class="badge badge-celebrate">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Officiellement nous deux</span>
+      </div>
+
+      <div class="hero-visual celebrate-visual" aria-hidden="true">
+        <svg class="heart-emblem heart-celebrate" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heartGrad2" x1="25" y1="15" x2="155" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff758f"/>
+              <stop offset="55%" stop-color="#e83f6f"/>
+              <stop offset="100%" stop-color="#b5174a"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="20" y1="20" x2="160" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffd166"/>
+              <stop offset="100%" stop-color="#f4a261"/>
+            </linearGradient>
+          </defs>
+          <path class="orbit-heart oh-1" d="M28 58 C28 53 22 51 20 55 C18 51 12 53 12 58 C12 63 20 69 20 69 C20 69 28 63 28 58Z" fill="url(#goldGrad)"/>
+          <path class="orbit-heart oh-2" d="M168 62 C168 57 162 55 160 59 C158 55 152 57 152 62 C152 67 160 73 160 73 C160 73 168 67 168 62Z" fill="#ff85a1"/>
+          <path class="orbit-heart oh-3" d="M148 26 C148 22 143 20 141 24 C139 20 134 22 134 26 C134 30 141 35 141 35 C141 35 148 30 148 26Z" fill="url(#goldGrad)"/>
+          <path class="orbit-heart oh-4" d="M46 28 C46 24 41 22 39 26 C37 22 32 24 32 28 C32 32 39 37 39 37 C39 37 46 32 46 28Z" fill="#ff85a1"/>
+          <g class="main-heart beating-fast">
+            <path d="M90 130 C90 130 34 94 34 54 C34 34 49 20 67 20 C78 20 86 27 90 36 C94 27 102 20 113 20 C131 20 146 34 146 54 C146 94 90 130 90 130Z" fill="url(#heartGrad2)"/>
+            <!-- Yeux heureux en arcs -->
+            <path d="M66 67 Q73 60 80 67" stroke="#fff6f8" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M100 67 Q107 60 114 67" stroke="#fff6f8" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <ellipse cx="61" cy="76" rx="6.5" ry="3.6" fill="#ffb3c1" opacity="0.8"/>
+            <ellipse cx="119" cy="76" rx="6.5" ry="3.6" fill="#ffb3c1" opacity="0.8"/>
+            <path d="M77 77 Q90 92 103 77" stroke="#fff6f8" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="title yes-title" id="yesTitle">
+        Elle a dit <span class="accent">Oui</span> !
+      </h2>
+
+      <p class="subtitle yes-message">
+        Merci Leïla. Tu viens de me rendre tellement heureux… Promis, je vais prendre soin de ton cœur et te faire sourire tous les jours.
+      </p>
+
+      <p class="official-note">
+        C’est officiel, à partir d’aujourd’hui, tu es à moi, tu m’appartiens, bisous 🙃
+      </p>
+
+      <p class="dodge-summary" id="dodgeSummary"></p>
+
+      <!-- Galerie élégante 2×2 des 4 vidéos verticales de Leïla -->
+      <div class="gallery-section">
+        <p class="gallery-eyebrow">Parce que tu es sublime sous tous les angles</p>
+        <div class="video-grid">
+          <button type="button" class="video-card" data-video-index="0" aria-label="Regarder la vidéo 1 avec le son">
+            <video class="gallery-video" src="/videos/1.mp4" muted loop playsinline webkit-playsinline preload="metadata"></video>
+            <span class="video-overlay">
+              <span class="video-caption">Rayonnante</span>
+              <span class="video-sound-pill" aria-hidden="true">♪</span>
+            </span>
+          </button>
+
+          <button type="button" class="video-card" data-video-index="1" aria-label="Regarder la vidéo 2 avec le son">
+            <video class="gallery-video" src="/videos/2.mp4" muted loop playsinline webkit-playsinline preload="metadata"></video>
+            <span class="video-overlay">
+              <span class="video-caption">Irrésistible</span>
+              <span class="video-sound-pill" aria-hidden="true">♪</span>
+            </span>
+          </button>
+
+          <button type="button" class="video-card" data-video-index="2" aria-label="Regarder la vidéo 3 avec le son">
+            <video class="gallery-video" src="/videos/3.mp4" muted loop playsinline webkit-playsinline preload="metadata"></video>
+            <span class="video-overlay">
+              <span class="video-caption">Élégance</span>
+              <span class="video-sound-pill" aria-hidden="true">♪</span>
+            </span>
+          </button>
+
+          <button type="button" class="video-card" data-video-index="3" aria-label="Regarder la vidéo 4 avec le son">
+            <video class="gallery-video" src="/videos/4.mp4" muted loop playsinline webkit-playsinline preload="metadata"></video>
+            <span class="video-overlay">
+              <span class="video-caption">Ma préférée</span>
+              <span class="video-sound-pill" aria-hidden="true">♪</span>
+            </span>
+          </button>
+        </div>
+        <p class="gallery-hint">Touche une vidéo pour la regarder en grand avec le son</p>
+      </div>
+
+      <div class="yes-actions">
+        <button type="button" class="btn btn-yes btn-burst" id="burstBtn">
+          <span class="btn-icon" aria-hidden="true">♥</span>
+          <span>Encore des cœurs</span>
+        </button>
+        <button type="button" class="btn-link" id="replayBtn">
+          Revoir la question
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visionneuse plein écran pour regarder chaque vidéo avec le son -->
+  <div class="video-modal hidden" id="videoModal" role="dialog" aria-modal="true" aria-label="Vidéo de Leïla">
+    <div class="video-modal-backdrop" id="modalBackdrop"></div>
+    <div class="video-modal-content">
+      <div class="video-modal-header">
+        <span class="video-modal-caption" id="modalCaption"></span>
+        <div class="video-modal-meta">
+          <span class="video-modal-counter" id="modalCounter">1 / 4</span>
+          <button type="button" class="modal-icon-btn" id="modalCloseBtn" aria-label="Fermer">✕</button>
+        </div>
+      </div>
+
+      <div class="video-modal-frame">
+        <button type="button" class="modal-nav-btn modal-prev" id="modalPrevBtn" aria-label="Vidéo précédente">‹</button>
+        <video id="modalVideo" controls playsinline webkit-playsinline preload="auto"></video>
+        <button type="button" class="modal-nav-btn modal-next" id="modalNextBtn" aria-label="Vidéo suivante">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
