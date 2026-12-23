@@ -50,10 +50,10 @@ const PUBLIC_FILES = new Map([
   ["/index.html", { file: "index.html", type: "text/html; charset=utf-8" }],
   ["/style.css", { file: "style.css", type: "text/css; charset=utf-8" }],
   ["/script.js", { file: "script.js", type: "text/javascript; charset=utf-8" }],
-  ["/videos/1.mp4", { file: "WhatsApp Video 2026-12-25 at 14.46.29.mp4", type: "video/mp4", stream: true }],
-  ["/videos/2.mp4", { file: "WhatsApp Video 2026-12-25 at 14.46.31.mp4", type: "video/mp4", stream: true }],
-  ["/videos/3.mp4", { file: "WhatsApp Video 2026-12-25 at 14.46.33.mp4", type: "video/mp4", stream: true }],
-  ["/videos/4.mp4", { file: "WhatsApp Video 2026-12-25 at 14.46.37.mp4", type: "video/mp4", stream: true }]
+  ["/videos/1.mp4", { file: path.join("videos", "1.mp4"), type: "video/mp4", stream: true }],
+  ["/videos/2.mp4", { file: path.join("videos", "2.mp4"), type: "video/mp4", stream: true }],
+  ["/videos/3.mp4", { file: path.join("videos", "3.mp4"), type: "video/mp4", stream: true }],
+  ["/videos/4.mp4", { file: path.join("videos", "4.mp4"), type: "video/mp4", stream: true }]
 ]);
 
 const MAX_BODY_BYTES = 4096;

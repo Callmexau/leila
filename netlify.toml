@@ -1,0 +1,60 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Route /api/answer vers la fonction serverless Resend
+[[redirects]]
+  from = "/api/answer"
+  to = "/.netlify/functions/answer"
+  status = 200
+  force = true
+
+# Bloque l'accès public aux fichiers de configuration et au serveur local
+[[redirects]]
+  from = "/server.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.example"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# En-têtes de sécurité et compatibilité streaming vidéo
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Accept-Ranges = "bytes"
+    Cache-Control = "public, max-age=86400"
