@@ -115,11 +115,11 @@ exports.handler = async (event) => {
       })
     });
 
+    const responseText = await response.text().catch(() => "");
     if (!response.ok) {
-      const errText = await response.text().catch(() => "");
-      console.error("[answer] Resend error:", response.status, errText);
+      console.error("[answer] Resend error:", response.status, responseText);
     } else {
-      console.info(`[answer] E-mail sent (${dateStr}).`);
+      console.info(`[answer] E-mail sent (${response.status}):`, responseText);
     }
   } catch (err) {
     console.error("[answer] Fetch error:", err && err.message ? err.message : err);

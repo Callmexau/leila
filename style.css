@@ -714,11 +714,11 @@ body.modal-open {
 }
 
 .tease-slot {
-  min-height: 26px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .tease-message {

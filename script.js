@@ -69,7 +69,8 @@
   let dodgeCount = 0;
   let isEscaped = false;
   let isAccepted = false;
-  let lastEscapeTime = 0;
+  let lastEscapeTime = -10000;
+  let noPlaceholder = null;
   let currentX = 0;
   let currentY = 0;
   let mouthTimer = null;
@@ -231,13 +232,25 @@
     if (isAccepted) return;
 
     const now = performance.now();
-    if (now - lastEscapeTime < 90) return;
+    if (now - lastEscapeTime < 140) return;
     lastEscapeTime = now;
 
     const rect = noBtn.getBoundingClientRect();
     spawnPuffHeart(rect.left + rect.width / 2, rect.top + rect.height / 2);
 
     if (!isEscaped) {
+      // Garde un espace fantôme de la même taille pour que "Oui" ne bouge PAS d'un seul pixel
+      if (!noPlaceholder) {
+        noPlaceholder = document.createElement("div");
+        noPlaceholder.setAttribute("aria-hidden", "true");
+        noPlaceholder.style.width = `${rect.width}px`;
+        noPlaceholder.style.height = `${rect.height}px`;
+        noPlaceholder.style.flexShrink = "0";
+        noPlaceholder.style.visibility = "hidden";
+        noPlaceholder.style.pointerEvents = "none";
+      }
+      noBtn.parentNode.insertBefore(noPlaceholder, noBtn);
+
       // Déplace le bouton dans <body> pour échapper au backdrop-filter de la carte
       // (sinon position: fixed serait confiné à la carte)
       document.body.appendChild(noBtn);
@@ -560,8 +573,13 @@
   /* -------------------------------------------
    * Quand Leïla clique enfin sur "Oui" !
    * ----------------------------------------- */
-  yesBtn.addEventListener("click", () => {
+  yesBtn.addEventListener("click", (e) => {
     if (isAccepted) return;
+    // Protège contre un appui maintenu/accidentel juste après avoir touché "Non"
+    if (performance.now() - lastEscapeTime < 650) {
+      e.preventDefault();
+      return;
+    }
     isAccepted = true;
 
     // Envoie automatiquement la réponse en arrière-plan, sans rien afficher
@@ -624,7 +642,12 @@
     noBtn.classList.remove("escaped", "hidden");
     noBtn.removeAttribute("style");
     noBtn.textContent = "Non";
-    actionsArea.appendChild(noBtn);
+    if (noPlaceholder && noPlaceholder.parentNode) {
+      noPlaceholder.parentNode.replaceChild(noBtn, noPlaceholder);
+    } else {
+      actionsArea.appendChild(noBtn);
+    }
+    lastEscapeTime = -10000;
 
     yesBtn.style.setProperty("--yes-scale", "1");
     teaseMessage.textContent = "Fais ton choix avec le cœur";
